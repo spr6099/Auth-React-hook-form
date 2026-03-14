@@ -9,6 +9,7 @@ import UserDashboard from "./pages/user/Dashboard.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import AdminLayout from "./pages/admin/layout/AdminLayout.jsx";
 import ManageUsers from "./pages/admin/ManageUsers.jsx";
+import MainNavbar from "./components/MainNavbar.jsx";
 
 const App = () => {
   return (
@@ -36,13 +37,15 @@ const App = () => {
 
         {/* User Routes */}
         <Route
-          path="/user/dashboard"
+          path="/user"
           element={
             <ProtectedRoute role="user">
-              <UserDashboard />
+              <MainNavbar />
             </ProtectedRoute>
           }
-        />
+        >
+          <Route path="dashboard" element={<UserDashboard />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

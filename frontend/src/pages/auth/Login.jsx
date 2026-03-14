@@ -1,10 +1,11 @@
 ﻿import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { loginApi } from "../../services/authServices";
+import { useAuth } from "../../context/AuthContext";
 
 const Login = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const {
     register,
     handleSubmit,
@@ -13,10 +14,9 @@ const Login = () => {
 
   const onSubmit = async (data) => {
     try {
-      const res = await loginApi(data);
+      const res = await login(data);
 
       localStorage.setItem("accessToken", res.accessToken);
-      localStorage.setItem("user", JSON.stringify(res.user));
 
       const role = res.user.role;
 
